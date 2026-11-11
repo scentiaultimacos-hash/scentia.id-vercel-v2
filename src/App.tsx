@@ -11,7 +11,8 @@ import {
   PartnerLogo,
   PartnerProduct,
   FaqItem,
-  SiteSettings
+  SiteSettings,
+  SiteThemeId
 } from './types';
 import {
   fetchProducts,
@@ -27,7 +28,8 @@ import {
   DEFAULT_FAMILIES,
   DEFAULT_PARTNERS,
   DEFAULT_FAQS,
-  DEFAULT_SETTINGS
+  DEFAULT_SETTINGS,
+  THEME_OPTIONS
 } from './lib/constants';
 
 import { Navbar } from './components/Navbar';
@@ -53,10 +55,33 @@ import { AdminHubModal } from './components/AdminHubModal';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 
 export default function App() {
+  // Theme State (putih-bersih, produksi, bunga, profesional, gedung, laboratorium)
+  const [currentTheme, setCurrentTheme] = useState<SiteThemeId>(() => {
+    try {
+      const saved = localStorage.getItem('scentia_site_theme');
+      if (saved && THEME_OPTIONS.some((t) => t.id === saved)) {
+        return saved as SiteThemeId;
+      }
+    } catch {}
+    return (DEFAULT_SETTINGS.theme as SiteThemeId) || 'putih-bersih';
+  });
+
   // Application State
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
-  const [showcaseItems, setShowcaseItems] = useState<ShowcaseItem[]>(DEFAULT_SHOWCASE_ITEMS);
+  
+  // Showcase Items with localStorage persistence
+  const [showcaseItems, setShowcaseItems] = useState<ShowcaseItem[]>(() => {
+    try {
+      const cached = localStorage.getItem('scentia_showcase_items_v2');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {}
+    return DEFAULT_SHOWCASE_ITEMS;
+  });
+
   const [families, setFamilies] = useState<ScentFamily[]>(DEFAULT_FAMILIES);
   const [partners, setPartners] = useState<PartnerLogo[]>(DEFAULT_PARTNERS);
   const [faqs, setFaqs] = useState<FaqItem[]>(DEFAULT_FAQS);
@@ -78,6 +103,58 @@ export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [adminInitialTab, setAdminInitialTab] = useState<'images' | 'theme' | 'branding' | 'inbox' | 'db'>('images');
+
+  const handleOpenAdmin = (tab: 'images' | 'theme' | 'branding' | 'inbox' | 'db' = 'images') => {
+    setAdminInitialTab(tab);
+    setAdminModalOpen(true);
+  };
+
+  const handleSelectTheme = (newTheme: SiteThemeId) => {
+    setCurrentTheme(newTheme);
+    try {
+      localStorage.setItem('scentia_site_theme', newTheme);
+    } catch {}
+  };
+
+  const handleUpdateShowcaseItems = (newItems: ShowcaseItem[]) => {
+    setShowcaseItems(newItems);
+    try {
+      localStorage.setItem('scentia_showcase_items_v2', JSON.stringify(newItems));
+    } catch {}
+  };
+
+  // Stealth Access for the Website Owner:
+  // 1. Keyboard shortcut: Ctrl + Shift + A (or Cmd + Shift + A on Mac)
+  // 2. URL hash: visiting #admin or #admin-theme or #admin-images
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        handleOpenAdmin('images');
+      }
+    };
+
+    const handleHashCheck = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#admin' || hash === '#adminhub') {
+        handleOpenAdmin('images');
+      } else if (hash === '#admin-theme' || hash === '#tema') {
+        handleOpenAdmin('theme');
+      } else if (hash === '#admin-images' || hash === '#gambar') {
+        handleOpenAdmin('images');
+      }
+    };
+
+    handleHashCheck();
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('hashchange', handleHashCheck);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('hashchange', handleHashCheck);
+    };
+  }, []);
 
   // Initial Data Fetching from Supabase
   useEffect(() => {
@@ -101,7 +178,10 @@ export default function App() {
 
         if (fetchedSettings) setSettings(fetchedSettings);
         if (fetchedProducts?.length) setProducts(fetchedProducts);
-        if (fetchedShowcase?.length) setShowcaseItems(fetchedShowcase);
+        // Only override showcase if local cache wasn't modified
+        if (fetchedShowcase?.length && !localStorage.getItem('scentia_showcase_items_v2')) {
+          setShowcaseItems(fetchedShowcase);
+        }
         if (fetchedFamilies?.length) setFamilies(fetchedFamilies);
         if (fetchedPartners?.length) setPartners(fetchedPartners);
         if (fetchedFaqs?.length) setFaqs(fetchedFaqs);
@@ -184,14 +264,113 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+function getThemeStyles(theme: SiteThemeId) {
+  switch (theme) {
+    case 'putih-bersih':
+      return {
+        wrapperClass: 'bg-white text-[#1C1A17]',
+        ambientOverlay: (
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
+            <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-gradient-to-br from-[#FAF5EE] to-transparent rounded-full blur-3xl" />
+            <div className="absolute bottom-1/3 left-0 w-[450px] h-[450px] bg-gradient-to-tr from-[#FCFAF7] to-transparent rounded-full blur-2xl" />
+          </div>
+        )
+      };
+    case 'produksi':
+      return {
+        wrapperClass: 'bg-[#F7F4EE] text-[#1C1A17]',
+        ambientOverlay: (
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-25">
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: `radial-gradient(#8C6E3A 0.8px, transparent 0.8px)`,
+                backgroundSize: '28px 28px'
+              }}
+            />
+            <div className="absolute top-1/4 right-10 w-[400px] h-[400px] bg-[#B08D4F]/10 rounded-full blur-3xl" />
+          </div>
+        )
+      };
+    case 'bunga':
+      return {
+        wrapperClass: 'bg-[#FCF8F7] text-[#1C1A17]',
+        ambientOverlay: (
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-35">
+            <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-gradient-to-br from-[#FCEBEF]/70 to-transparent rounded-full blur-3xl" />
+            <div className="absolute bottom-1/4 right-0 w-[500px] h-[500px] bg-gradient-to-tl from-[#F7EAE8]/80 to-transparent rounded-full blur-3xl" />
+            <svg className="absolute -top-10 -right-10 w-96 h-96 text-[#BE6E7D]/10" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M50 0 C60 25 75 40 100 50 C75 60 60 75 50 100 C40 75 25 60 0 50 C25 40 40 25 50 0 Z" />
+            </svg>
+          </div>
+        )
+      };
+    case 'profesional':
+      return {
+        wrapperClass: 'bg-[#F8FAFC] text-[#1C1A17]',
+        ambientOverlay: (
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-b from-[#0F172A]/5 to-transparent rounded-full blur-3xl" />
+            <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-[#D4B875]/10 rounded-full blur-3xl" />
+          </div>
+        )
+      };
+    case 'gedung':
+      return {
+        wrapperClass: 'bg-[#F6F7F9] text-[#1C1A17]',
+        ambientOverlay: (
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-25">
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: 'linear-gradient(to right, #475569 1px, transparent 1px), linear-gradient(to bottom, #475569 1px, transparent 1px)',
+                backgroundSize: '36px 36px',
+                opacity: 0.05
+              }}
+            />
+            <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-[#334155]/5 rounded-full blur-3xl" />
+          </div>
+        )
+      };
+    case 'laboratorium':
+      return {
+        wrapperClass: 'bg-[#F1F8F9] text-[#1C1A17]',
+        ambientOverlay: (
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-30">
+            <div className="absolute top-10 left-1/3 w-[500px] h-[500px] bg-gradient-to-br from-[#06B6D4]/10 to-transparent rounded-full blur-3xl" />
+            <div className="absolute bottom-1/4 right-10 w-[450px] h-[450px] bg-gradient-to-tl from-[#0E7490]/10 to-transparent rounded-full blur-3xl" />
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: 'radial-gradient(#0E7490 0.8px, transparent 0.8px)',
+                backgroundSize: '24px 24px',
+                opacity: 0.07
+              }}
+            />
+          </div>
+        )
+      };
+    default:
+      return {
+        wrapperClass: 'bg-white text-[#1C1A17]',
+        ambientOverlay: null
+      };
+  }
+}
+
+  const themeStyles = getThemeStyles(currentTheme);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFCFA] text-[#1C1A17] relative">
+    <div className={`min-h-screen flex flex-col relative transition-colors duration-500 ${themeStyles.wrapperClass}`}>
       
+      {/* Dynamic Theme Atmospheric Overlay */}
+      {themeStyles.ambientOverlay}
+
       {/* 1. Header & Navigation */}
       <Navbar
         settings={settings}
         onOpenSample={() => handleOpenSample()}
-        onOpenAdmin={() => setAdminModalOpen(true)}
+        onOpenAdmin={() => handleOpenAdmin('images')}
         activeSection={activeSection}
       />
 
@@ -266,7 +445,7 @@ export default function App() {
       {/* 14. Footer with Sitemap and Legal Entity Details */}
       <Footer
         settings={settings}
-        onOpenAdmin={() => setAdminModalOpen(true)}
+        onOpenAdmin={() => handleOpenAdmin('images')}
       />
 
       {/* Floating WhatsApp Action Button */}
@@ -309,6 +488,11 @@ export default function App() {
         onClose={() => setAdminModalOpen(false)}
         settings={settings}
         onUpdateSettings={(newSt) => setSettings(newSt)}
+        showcaseItems={showcaseItems}
+        onUpdateShowcaseItems={handleUpdateShowcaseItems}
+        currentTheme={currentTheme}
+        onSelectTheme={handleSelectTheme}
+        initialTab={adminInitialTab}
       />
 
     </div>

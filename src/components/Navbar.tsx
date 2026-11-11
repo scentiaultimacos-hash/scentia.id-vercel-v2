@@ -84,7 +84,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               href="#home"
               onClick={handleBrandClick}
               className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D4F] rounded-lg"
-              title="Klik 5x cepat untuk masuk Portal Admin"
             >
               <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#D4B875] to-[#B08D4F] p-0.5 shadow-md flex items-center justify-center overflow-hidden transition-transform group-hover:scale-105">
                 {settings.company_logo ? (
@@ -131,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
 
             {/* CTA Button Group */}
-            <div className="hidden sm:flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-2.5">
               <button
                 onClick={onOpenSample}
                 className="px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-full bg-gradient-to-r from-[#D4B875] to-[#B08D4F] text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center gap-1.5"
@@ -247,15 +246,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>Chat WhatsApp Pabrik</span>
             <ArrowUpRight className="w-4 h-4 text-[#B08D4F]" />
           </a>
-          <button
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              onOpenAdmin();
-            }}
-            className="w-full py-2 text-xs text-[#8A8378] hover:text-[#B08D4F] text-center transition-colors pt-2"
-          >
-            ⚙️ Masuk Portal Admin
-          </button>
         </div>
       </aside>
     </>

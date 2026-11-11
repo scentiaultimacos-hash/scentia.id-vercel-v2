@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { SiteSettings } from '../types';
-import { ShieldCheck, MapPin, Phone, Mail, Clock, Lock } from 'lucide-react';
+import { ShieldCheck, MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 interface FooterProps {
   settings: SiteSettings;
@@ -8,6 +8,22 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ settings, onOpenAdmin }) => {
+  const clickCountRef = useRef(0);
+  const clickTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const handleSecretClick = () => {
+    clickCountRef.current += 1;
+    if (clickTimerRef.current) clearTimeout(clickTimerRef.current);
+    clickTimerRef.current = setTimeout(() => {
+      clickCountRef.current = 0;
+    }, 2500);
+
+    if (clickCountRef.current >= 5) {
+      clickCountRef.current = 0;
+      onOpenAdmin();
+    }
+  };
+
   return (
     <footer className="bg-[#1C1A17] text-[#F7F4EE] pt-16 pb-8 border-t border-white/10 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -104,7 +120,10 @@ export const Footer: React.FC<FooterProps> = ({ settings, onOpenAdmin }) => {
 
         {/* Bottom Sub-Footer */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F7F4EE]/50 text-center sm:text-left">
-          <p>
+          <p
+            onClick={handleSecretClick}
+            className="cursor-default select-none transition-colors hover:text-[#F7F4EE]/70"
+          >
             © {new Date().getFullYear()} {settings.brand_name || 'Scentia Ultimacos'} by {settings.kingparfum_name || 'King Parfum Indonesia'}. All rights reserved.
           </p>
 
@@ -116,14 +135,6 @@ export const Footer: React.FC<FooterProps> = ({ settings, onOpenAdmin }) => {
             <a href="/robots.txt" className="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
               Robots.txt
             </a>
-            <span className="text-white/20">·</span>
-            <button
-              onClick={onOpenAdmin}
-              className="hover:text-[#D4B875] transition-colors flex items-center gap-1 cursor-pointer"
-            >
-              <Lock className="w-3 h-3" />
-              <span>Portal Admin</span>
-            </button>
           </div>
         </div>
 

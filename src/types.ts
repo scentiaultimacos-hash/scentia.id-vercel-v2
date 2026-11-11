@@ -70,6 +70,27 @@ export interface FaqItem {
   sort_order?: number;
 }
 
+export type SiteThemeId =
+  | 'putih-bersih'
+  | 'produksi'
+  | 'bunga'
+  | 'profesional'
+  | 'gedung'
+  | 'laboratorium';
+
+export interface SiteThemeInfo {
+  id: SiteThemeId;
+  name: string;
+  tagline: string;
+  description: string;
+  primaryColor: string;
+  accentColor: string;
+  badge: string;
+  icon: string;
+  previewBg: string;
+  cardBg: string;
+}
+
 export interface SiteSettings {
   whatsapp: string;
   email: string;
@@ -88,4 +109,5 @@ export interface SiteSettings {
   kingparfum_batches: string;
   kingparfum_certifications: string;
   kingparfum_factory_address: string;
+  theme?: SiteThemeId;
 }

@@ -1,6 +1,165 @@
-import { Product, ShowcaseItem, ScentFamily, PartnerLogo, FaqItem, SiteSettings } from '../types';
+import { Product, ShowcaseItem, ScentFamily, PartnerLogo, FaqItem, SiteSettings, SiteThemeId, SiteThemeInfo } from '../types';
 
 export const WA_NUMBER = '6285743243378';
+
+export const THEME_OPTIONS: SiteThemeInfo[] = [
+  {
+    id: 'putih-bersih',
+    name: 'Background Putih Bersih',
+    tagline: 'Minimalis Mewah & Kristal Bersih',
+    description: 'Tampilan bersih, luas, dan lapang dengan background putih kristal, aksen gold lembut, dan kontras visual yang super elegan.',
+    icon: '✨',
+    badge: 'Rekomendasi',
+    primaryColor: '#FFFFFF',
+    accentColor: '#B08D4F',
+    previewBg: '#FFFFFF',
+    cardBg: '#FFFFFF'
+  },
+  {
+    id: 'produksi',
+    name: 'Tema Produksi & Pabrik',
+    tagline: 'Pabrik Modern & Presisi Industri',
+    description: 'Nuansa lantai produksi modern wewangian, tekstur grid arsitektural halus, aksen tembaga & stainless steel, mencerminkan kapasitas pabrik tinggi.',
+    icon: '🏭',
+    badge: 'Kapasitas Pabrik',
+    primaryColor: '#F7F4EE',
+    accentColor: '#8C6E3A',
+    previewBg: '#F4F1EA',
+    cardBg: '#FAF8F5'
+  },
+  {
+    id: 'bunga',
+    name: 'Tema Bunga-bunga & Botanika',
+    tagline: 'Rose, Melati & Kebun Romantis',
+    description: 'Nuansa mawar Damask Grasse, melati tropis, kelopak floral lembut, dengan aksen blush rose dan sage botanical mewah khas haute perfumery.',
+    icon: '🌸',
+    badge: 'Botanical Floral',
+    primaryColor: '#FDF8F7',
+    accentColor: '#BE6E7D',
+    previewBg: '#FCF3F4',
+    cardBg: '#FFFFFF'
+  },
+  {
+    id: 'profesional',
+    name: 'Tema Korporat Profesional',
+    tagline: 'Executive Midnight & Champagne Gold',
+    description: 'Nuansa eksekutif korporat berwibawa tinggi, paduan navy-charcoal berkelas dengan garis emas champagne mewah untuk brand premium.',
+    icon: '👔',
+    badge: 'Prestisius',
+    primaryColor: '#F8FAFC',
+    accentColor: '#1E293B',
+    previewBg: '#F1F5F9',
+    cardBg: '#FFFFFF'
+  },
+  {
+    id: 'gedung',
+    name: 'Tema Gedung & Metropolitan',
+    tagline: 'Urban Skyline & Arsitektur Modern',
+    description: 'Nuansa gedung-gedung pencakar langit perkotaan, sudut arsitektural presisi, aksen platinum sleek untuk brand parfum urban kontemporer.',
+    icon: '🏙️',
+    badge: 'Urban Lifestyle',
+    primaryColor: '#F6F7F9',
+    accentColor: '#475569',
+    previewBg: '#EFF2F6',
+    cardBg: '#FFFFFF'
+  },
+  {
+    id: 'laboratorium',
+    name: 'Tema Laboratorium & Sains',
+    tagline: 'Clean-Room Steril & Formulasi Presisi',
+    description: 'Nuansa ruang riset laboratorium fragrance in-house steril, glassware kimia, beakers presisi, dengan aksen cyan kristal dan kebersihan mutlak.',
+    icon: '🧪',
+    badge: 'In-House Lab',
+    primaryColor: '#F1F8F9',
+    accentColor: '#0E7490',
+    previewBg: '#EAF4F6',
+    cardBg: '#FFFFFF'
+  }
+];
+
+export const PRESET_SHOWCASE_IMAGES: Omit<ShowcaseItem, 'id'>[] = [
+  {
+    item_type: 'botol',
+    name: 'Flint Glass Oval Niche 50 ml',
+    category: 'Kaca Oval Mewah',
+    size: '50 ml · Crimp 15mm',
+    material: 'Ultra-Clear Flint Glass + Gold Metal Pump',
+    description: 'Botol kaca dengan kurva oval halus dan dasar tebal mewah, memberikan genggaman mantap dan elegan di tangan konsumen.',
+    image_url: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'botol',
+    name: 'Emerald Green Cylinder 50 ml',
+    category: 'Kaca Hijau Zamrud',
+    size: '50 ml',
+    material: 'Coloured Glass Hijau Zamrud + Tutup Magnet Kayu',
+    description: 'Kaca hijau botol mewah yang melindungi dari sinar UV dengan tutup kayu asli ber-magnet, ideal untuk wewangian aromatic woody.',
+    image_url: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'botol',
+    name: 'Diamond Cut Crystal 100 ml',
+    category: 'Kristal Faceted',
+    size: '100 ml',
+    material: 'Heavy Crystal Glass + Diamond Cut Facet',
+    description: 'Permukaan prisma berlian yang membiaskan cahaya secara gemerlap. Favorit untuk lini parfum wanita premium dan koleksi bridal.',
+    image_url: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'botol',
+    name: 'Frosted Glass Dropper & Spray 30 ml',
+    category: 'Kaca Buram Doff',
+    size: '30 ml',
+    material: 'Frosted Acid-Etched Glass',
+    description: 'Kaca buram es yang lembut disentuh, memberikan aura misterius dan modern. Cocok untuk extrait de parfum konsentrasi tinggi.',
+    image_url: 'https://images.unsplash.com/photo-1608248597359-59754668b577?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'kemasan',
+    name: 'Book-Style Magnetic Hardbox',
+    category: 'Hardbox Model Buku',
+    size: 'Custom sesuai botol',
+    material: 'Greyboard 1400gsm + Lapisan Linen Hitam + Magnet',
+    description: 'Bukaan menyamping seperti sampul buku mewah dengan penutup magnetik tersembunyi dan bantalan velvet potong laser.',
+    image_url: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'kemasan',
+    name: 'Drawer Slide Box Burgundy Luxe',
+    category: 'Slide Box Geser',
+    size: '14 × 8 × 5 cm',
+    material: 'Specialty Paper Merah Burgundy + Pita Satin Tarik',
+    description: 'Kotak laci tarik dengan pita satin premium yang memudahkan pembukaan kemasan secara mulus dan berkesan eksklusif.',
+    image_url: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'kemasan',
+    name: 'Embossed Pattern Gift Box Gold',
+    category: 'Gift Box Emboss',
+    size: 'Standar botol 50/100ml',
+    material: 'Ivory Board 400gsm + Emboss Motif Damask',
+    description: 'Tekstur ukiran timbul bermotif geometris dengan aksen hot stamping foil emas yang berkilau di etalase.',
+    image_url: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'sticker',
+    name: 'Holographic Silver Security Label',
+    category: 'Hologram Pelangi',
+    size: 'Custom Die-cut',
+    material: 'Holographic Foil BOPP + Laminasi Glossy',
+    description: 'Label stiker dengan pantulan spektrum pelangi futuristik dan fitur anti-pemalsuan untuk menjamin keaslian botol produk Anda.',
+    image_url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80'
+  },
+  {
+    item_type: 'sticker',
+    name: 'Embossed Metal Badge Plate Sticker',
+    category: 'Plat Logam Timbul',
+    size: '4 × 3 cm Oval / Kotak',
+    material: 'Aluminium Foil Timbul 3D + Lem 3M Kuat',
+    description: 'Label plat timbul tebal bertekstur logam asli dengan perekat industri tahan lepas, memberikan nuansa botol parfum niche Eropa.',
+    image_url: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=600&q=80'
+  }
+];
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   whatsapp: '6285743243378',
@@ -19,7 +178,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   kingparfum_year: '2015',
   kingparfum_batches: '200+',
   kingparfum_certifications: 'BPOM · Halal MUI · CPKB',
-  kingparfum_factory_address: 'Surabaya, Jawa Timur'
+  kingparfum_factory_address: 'Surabaya, Jawa Timur',
+  theme: 'putih-bersih'
 };
 
 export const DEFAULT_PRODUCTS: Product[] = [
