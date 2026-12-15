@@ -19,7 +19,7 @@ export const LayananSection: React.FC<LayananSectionProps> = ({ onOpenSample }) 
       title: 'Aroma Ready Stock Private Label',
       desc: 'Pilihan puluhan formula wewangian siap pakai yang telah teruji disukai pasar. Opsi paling cepat, efisien, dan minim risiko bagi pemilik brand yang ingin segera launching produk pertama.',
       badge: 'Cepat & Hemat Modal',
-      features: ['Siap Produksi Massal', 'MOQ Fleksibel Mulai 100 pcs', 'Aroma Terbukti Laris']
+      features: ['Siap Produksi Massal', 'MOQ Mulai 500 pcs', 'Aroma Terbukti Laris']
     },
     {
       icon: PackageCheck,

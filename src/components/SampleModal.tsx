@@ -31,7 +31,7 @@ export const SampleModal: React.FC<SampleModalProps> = ({
     } else if (selectedFamily) {
       setNotes(`Minat sampel keluarga aroma: ${selectedFamily}`);
     } else {
-      setNotes('');
+      setNotes('Promo: 10 pcs sampel aroma best seller + konsultasi gratis 24 jam');
     }
     setIsDone(false);
   }, [selectedProduct, selectedFamily, isOpen]);
@@ -105,13 +105,13 @@ export const SampleModal: React.FC<SampleModalProps> = ({
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#8C6E3A] mb-1">
                 <Sparkles className="w-4 h-4" />
-                <span>Tester Aroma Lab Gratis</span>
+                <span>Promo Sampel Aroma Gratis</span>
               </div>
               <h3 className="font-serif text-2xl font-bold text-[#1C1A17]">
-                Minta Sampel Tester Parfum
+                Minta 10 pcs Sampel Aroma Best Seller
               </h3>
               <p className="text-xs sm:text-sm text-[#57524A] mt-1 leading-relaxed">
-                Kami sediakan tester botol vial aroma untuk menguji keharuman dan ketahanan sebelum memulai produksi massal.
+                Dapatkan 10 pcs sampel aroma best seller dan konsultasi gratis 24 jam sebelum mulai produksi. MOQ produksi mulai dari 500 pcs.
               </p>
             </div>
 

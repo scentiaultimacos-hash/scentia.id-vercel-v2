@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="bg-gradient-to-r from-[#8C6E3A] via-[#B08D4F] to-[#8C6E3A] text-white text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2 relative z-50">
         <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
         <span>
-          <strong className="font-semibold">Promo Bulan Ini:</strong> Kuota 100 pcs Terbatas · MOQ Standar 250 pcs · Formulasi In-House Lab Surabaya
+          <strong className="font-semibold">Promo:</strong> Gratis 10 pcs Sampel Aroma Best Seller · Konsultasi Gratis 24 Jam · MOQ Mulai 500 pcs
         </span>
         <button
           onClick={onOpenSample}

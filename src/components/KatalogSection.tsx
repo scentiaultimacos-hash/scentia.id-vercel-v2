@@ -52,13 +52,13 @@ export const KatalogSection: React.FC<KatalogSectionProps> = ({
           <div className="space-y-1">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#D4B875] flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Promo Spesial Batch Uji Pasar</span>
+              <span>Promo Sampel Aroma Best Seller</span>
             </span>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
-              Paket Percobaan 100 pcs untuk Brand Baru
+              Gratis 10 pcs Sampel Aroma Best Seller
             </h3>
             <p className="text-xs sm:text-sm text-[#F7F4EE]/75 max-w-xl">
-              Uji daya tarik pasar sebelum masuk ke produksi reguler skala besar. Kuota bulanan terbatas untuk menjaga antrean formulasi lab.
+              Dapatkan konsultasi gratis 24 jam sebelum mulai produksi. MOQ maklon parfum mulai dari 500 pcs.
             </p>
           </div>
 
@@ -67,7 +67,7 @@ export const KatalogSection: React.FC<KatalogSectionProps> = ({
               onClick={() => onOpenSample()}
               className="px-5 py-3 rounded-full bg-gradient-to-r from-[#D4B875] to-[#B08D4F] text-[#1C1A17] font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap"
             >
-              Klaim Kuota 100 pcs
+              Klaim Sampel Gratis
             </button>
             <button
               onClick={onNavigateToShowcase}

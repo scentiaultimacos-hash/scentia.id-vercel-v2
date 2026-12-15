@@ -184,7 +184,14 @@ export default function App() {
         }
         if (fetchedFamilies?.length) setFamilies(fetchedFamilies);
         if (fetchedPartners?.length) setPartners(fetchedPartners);
-        if (fetchedFaqs?.length) setFaqs(fetchedFaqs);
+        if (fetchedFaqs?.length) {
+          const moqAnswer = DEFAULT_FAQS.find((faq) => faq.question.includes('(MOQ)'))?.answer;
+          setFaqs(fetchedFaqs.map((faq) =>
+            faq.question.toLowerCase().includes('moq') && moqAnswer
+              ? { ...faq, answer: moqAnswer }
+              : faq
+          ));
+        }
       } catch (err) {
         console.warn('Initial data load completed with default datasets:', err);
       }

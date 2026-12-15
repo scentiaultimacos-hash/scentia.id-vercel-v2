@@ -630,7 +630,7 @@ export const DEFAULT_FAQS: FaqItem[] = [
   },
   {
     question: 'Berapa jumlah minimal pesanan (MOQ) untuk maklon parfum?',
-    answer: 'MOQ standar kami mulai dari 250 pcs untuk kemasan custom, dengan tier 500 pcs dan 1000 pcs untuk efisiensi biaya produksi maksimal. Khusus bulan ini, tersedia kuota promo 100 pcs untuk brand baru yang ingin menguji respon pasar.'
+    answer: 'MOQ maklon parfum King Parfum Indonesia mulai dari 500 pcs. Promo saat ini mencakup 10 pcs sampel aroma best seller gratis dan konsultasi gratis 24 jam.'
   },
   {
     question: 'Apakah formula parfum diracik eksklusif untuk brand saya?',

@@ -12,7 +12,7 @@ interface InquiryModalProps {
 export const InquiryModal: React.FC<InquiryModalProps> = ({ item, isOpen, onClose, whatsappNumber }) => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [quantity, setQuantity] = useState('250 pcs');
+  const [quantity, setQuantity] = useState('500 pcs');
   const [message, setMessage] = useState('');
 
   if (!isOpen || !item) return null;
@@ -119,8 +119,6 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ item, isOpen, onClos
                 onChange={(e) => setQuantity(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-[#E7E1D8] text-sm focus:border-[#B08D4F] focus:outline-none"
               >
-                <option>100 pcs (Batch Promo)</option>
-                <option>250 pcs (Standar)</option>
                 <option>500 pcs</option>
                 <option>1000+ pcs</option>
               </select>

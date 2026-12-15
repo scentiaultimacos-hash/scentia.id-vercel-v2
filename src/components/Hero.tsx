@@ -27,8 +27,8 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenSample }) => {
 
             {/* Main Headline */}
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-[#1C1A17] tracking-tight leading-[1.15]">
-              Produksi Parfum Brand Anda, <br />
-              <span className="italic text-[#8C6E3A] font-medium">dari Lab King Parfum</span>
+              Maklon Parfum Surabaya <br />
+              <span className="italic text-[#8C6E3A] font-medium">untuk Brand Anda</span>
             </h1>
 
             {/* Sub-headline / Descriptive Lead */}
@@ -83,7 +83,7 @@ export const Hero: React.FC<HeroProps> = ({ settings, onOpenSample }) => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Award className="w-4 h-4 text-[#B08D4F] shrink-0" />
-                  <span>MOQ Promo 100 pcs</span>
+                  <span>MOQ Mulai 500 pcs</span>
                 </div>
               </div>
             </div>
